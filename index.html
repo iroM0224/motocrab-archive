@@ -2496,12 +2496,9 @@ function renderPractice(v) {
     ];
     w.fields.forEach((f, idx) => {
       const val = document.getElementById(`wsInput_${idx}`).value.trim() || "（未入力）";
-      lines.push(`${f.label}
-→ ${val}
-`);
+      lines.push(`${f.label}\n→ ${val}\n`);
     });
-    navigator.clipboard.writeText(lines.join("
-")).then(() => {
+    navigator.clipboard.writeText(lines.join("\n")).then(() => {
       document.getElementById("copyStatus").textContent = "コピーしました";
       setTimeout(() => { document.getElementById("copyStatus").textContent = ""; }, 2500);
     });
